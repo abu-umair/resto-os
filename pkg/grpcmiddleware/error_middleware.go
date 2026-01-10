@@ -19,9 +19,18 @@ func ErrorMiddleware(ctx context.Context, req any, info *grpc.UnaryServerInfo, h
 		}
 	}()
 	res, err := handler(ctx, req) //?memanggil handler disertai dengan context dan requestnya
+	log.Println(err)
 
 	if err != nil {
 		log.Println(err)
+
+		//? pengecekan
+		if st, ok := status.FromError(err); ok {
+			if st.Code() == codes.Unauthenticated {
+				return nil, err
+			}
+		}
+
 		return nil, status.Error(codes.Internal, "Internal Server Error")
 		// return nil, err //? jika ingin melihat errornya di postman
 	}
