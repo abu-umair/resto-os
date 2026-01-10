@@ -3,9 +3,7 @@ package service
 import (
 	"context"
 	"errors"
-	"fmt"
 	"os"
-	"strings"
 	"time"
 
 	"github.com/abu-umair/lms-be-microservice/internal/entity"
@@ -18,7 +16,6 @@ import (
 	gocache "github.com/patrickmn/go-cache"
 	"golang.org/x/crypto/bcrypt"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
 
@@ -132,15 +129,21 @@ func (as *authService) Login(ctx context.Context, request *auth.LoginRequest) (*
 
 func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error) {
 	//? dapatkan token dari metadata
-	
+	jwtToken, err := jwtentity.ParseTokenFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
 
-	
+	tokenClaims, err := jwtentity.GetClaimsFromToken(jwtToken)
+
+	if err != nil {
+		return nil, err
+	}
 
 	//? kembalikan token tadi hingga menjadi entity jwt
-	
 
 	//? kita masukkan token ke dalam memory db / cache
-	as.cacheService.Set(jwtToken, "", time.Duration(claims.ExpiresAt.Time.Unix()-time.Now().Unix())*time.Second)
+	as.cacheService.Set(jwtToken, "", time.Duration(tokenClaims.ExpiresAt.Time.Unix()-time.Now().Unix())*time.Second)
 
 	//? kirim response
 	return &auth.LogoutResponse{
