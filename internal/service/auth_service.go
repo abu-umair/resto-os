@@ -132,32 +132,9 @@ func (as *authService) Login(ctx context.Context, request *auth.LoginRequest) (*
 
 func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error) {
 	//? dapatkan token dari metadata
-	md, ok := metadata.FromIncomingContext(ctx)
-	if !ok {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
+	
 
-	bearerToken, ok := md["authorization"]
-	if !ok {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	if len(bearerToken) == 0 {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	// Bearer qkfqkfqkqwkfqwkq...
-	tokenSplit := strings.Split(bearerToken[0], " ")
-
-	if len(tokenSplit) != 2 {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	if tokenSplit[0] != "Bearer" {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	jwtToken := tokenSplit[1]
+	
 
 	//? kembalikan token tadi hingga menjadi entity jwt
 	tokenClaims, err := jwt.ParseWithClaims(jwtToken, &jwtentity.JwtClaims{}, func(t *jwt.Token) (interface{}, error) {
