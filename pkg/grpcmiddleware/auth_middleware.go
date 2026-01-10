@@ -4,6 +4,7 @@ import (
 	"context"
 
 	jwtentity "github.com/abu-umair/lms-be-microservice/internal/entity/jwt"
+	"github.com/abu-umair/lms-be-microservice/internal/utils"
 	gocache "github.com/patrickmn/go-cache"
 	"google.golang.org/grpc"
 )
@@ -20,10 +21,10 @@ func (am *authMiddleware) Middleware(ctx context.Context, req any, info *grpc.Un
 	}
 
 	// Cek token  dari  logout cache
-	claims, err := jwtentity.GetClaimsFromToken(tokenStr)
+	_, ok := am.cacheService.Get(tokenStr)
 
-	if err != nil {
-		return nil, err
+	if ok {
+		return nil, utils.UnauthenticatedResponse()
 	}
 
 	// Parse jwt nya hingga jadi entity
