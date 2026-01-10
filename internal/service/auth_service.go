@@ -137,26 +137,7 @@ func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) 
 	
 
 	//? kembalikan token tadi hingga menjadi entity jwt
-	tokenClaims, err := jwt.ParseWithClaims(jwtToken, &jwtentity.JwtClaims{}, func(t *jwt.Token) (interface{}, error) {
-		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
-			return nil, fmt.Errorf("unexpected signing method %v", t.Header["alg"])
-		}
-
-		return []byte(os.Getenv("JWT_SECRET")), nil
-	})
-
-	if err != nil {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	if !tokenClaims.Valid {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
-
-	var claims *jwtentity.JwtClaims
-	if claims, ok = tokenClaims.Claims.(*jwtentity.JwtClaims); !ok {
-		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
-	}
+	
 
 	//? kita masukkan token ke dalam memory db / cache
 	as.cacheService.Set(jwtToken, "", time.Duration(claims.ExpiresAt.Time.Unix()-time.Now().Unix())*time.Second)
