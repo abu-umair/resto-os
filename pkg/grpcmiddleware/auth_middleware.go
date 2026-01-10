@@ -28,8 +28,14 @@ func (am *authMiddleware) Middleware(ctx context.Context, req any, info *grpc.Un
 	}
 
 	// Parse jwt nya hingga jadi entity
+	claims, err := jwtentity.GetClaimsFromToken(tokenStr)
+
+	if err != nil {
+		return nil, err
+	}
 
 	// Sematkan entity ke context
+	ctx = claims.SetToContext(ctx)
 
 	res, err := handler(ctx, req)
 
