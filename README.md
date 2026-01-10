@@ -6,3 +6,8 @@ protoc --go_out=./pb --go-grpc_out=./pb --proto_path=./proto --go_opt=paths=sour
 ```bash
 go run cmd/grpc/main.go
 ```
+
+### install go-cache
+```bash
+go get github.com/patrickmn/go-cache
+```
