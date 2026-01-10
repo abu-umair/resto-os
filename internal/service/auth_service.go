@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/abu-umair/lms-be-microservice/internal/entity"
@@ -15,6 +16,7 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/crypto/bcrypt"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 )
 
@@ -127,6 +129,32 @@ func (as *authService) Login(ctx context.Context, request *auth.LoginRequest) (*
 
 func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error) {
 	//? dapatkan token dari metadata
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
+	}
+
+	bearerToken, ok := md["authorization"]
+	if !ok {
+		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
+	}
+
+	if len(bearerToken) == 0 {
+		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
+	}
+
+	// Bearer qkfqkfqkqwkfqwkq...
+	tokenSplit := strings.Split(bearerToken[0], " ")
+
+	if len(tokenSplit) != 2 {
+		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
+	}
+
+	if tokenSplit[0] != "Bearer" {
+		return nil, status.Error(codes.Unauthenticated, "Unauthenticated")
+	}
+
+	jwtToken := tokenSplit[1]
 
 	//? kembalikan token tadi hingga menjadi entity jwt
 
