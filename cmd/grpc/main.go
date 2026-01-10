@@ -7,12 +7,12 @@ import (
 	"os"
 	"time"
 
+	"github.com/abu-umair/lms-be-microservice/internal/grpcmiddleware"
 	"github.com/abu-umair/lms-be-microservice/internal/handler"
 	"github.com/abu-umair/lms-be-microservice/internal/repository"
 	"github.com/abu-umair/lms-be-microservice/internal/service"
 	"github.com/abu-umair/lms-be-microservice/pb/auth"
 	"github.com/abu-umair/lms-be-microservice/pkg/database"
-	"github.com/abu-umair/lms-be-microservice/pkg/grpcmiddleware"
 	"github.com/joho/godotenv"
 	gocache "github.com/patrickmn/go-cache"
 	"google.golang.org/grpc"
