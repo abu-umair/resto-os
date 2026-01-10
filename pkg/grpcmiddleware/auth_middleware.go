@@ -3,7 +3,7 @@ package grpcmiddleware
 import (
 	"context"
 
-	jwtentity "github.com/abu-umair/ecommerce-go-grpc-be/internal/entity/jwt"
+	jwtentity "github.com/abu-umair/lms-be-microservice/internal/entity/jwt"
 	gocache "github.com/patrickmn/go-cache"
 	"google.golang.org/grpc"
 )
@@ -20,6 +20,11 @@ func (am *authMiddleware) Middleware(ctx context.Context, req any, info *grpc.Un
 	}
 
 	// Cek token  dari  logout cache
+	claims, err := jwtentity.GetClaimsFromToken(tokenStr)
+
+	if err != nil {
+		return nil, err
+	}
 
 	// Parse jwt nya hingga jadi entity
 
