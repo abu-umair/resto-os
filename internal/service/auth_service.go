@@ -21,6 +21,7 @@ import (
 type IAuthService interface {
 	Register(ctx context.Context, request *auth.RegisterRequest) (*auth.RegisterResponse, error)
 	Login(ctx context.Context, request *auth.LoginRequest) (*auth.LoginResponse, error)
+	Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error)
 }
 
 type authService struct {
@@ -121,6 +122,17 @@ func (as *authService) Login(ctx context.Context, request *auth.LoginRequest) (*
 		Base:        utils.SuccessResponse("Login successful"),
 		AccessToken: accessToken,
 	}, nil
+
+}
+
+func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error) {
+	//? dapatkan token dari metadata
+
+	//? kembalikan token tadi hingga menjadi entity jwt
+
+	//? kita masukkan token ke dalam memory db / cache
+
+	//? kirim response
 
 }
 
