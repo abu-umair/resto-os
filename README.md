@@ -11,3 +11,9 @@ go run cmd/grpc/main.go
 ```bash
 go get github.com/patrickmn/go-cache
 ```
+
+### yang belum ada
+- cmd\rest\main.go
+- internal\dto\webhook_recieve_invoice.go
+- pkg\database\database_query.go
+- storage/product
