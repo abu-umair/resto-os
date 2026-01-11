@@ -24,6 +24,7 @@ type IAuthService interface {
 	Login(ctx context.Context, request *auth.LoginRequest) (*auth.LoginResponse, error)
 	Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error)
 	ChangePassword(ctx context.Context, request *auth.ChangePasswordRequest) (*auth.ChangePasswordResponse, error)
+	GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error)
 }
 
 type authService struct {
@@ -205,6 +206,19 @@ func (as *authService) ChangePassword(ctx context.Context, request *auth.ChangeP
 	//* Kirim response
 	return &auth.ChangePasswordResponse{
 		Base: utils.SuccessResponse("Change password success"),
+	}, nil
+}
+
+func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error) {
+	//* Get data token
+
+	//* Ambil data dari DB
+
+	//* Buat Response
+
+	//* Kirim response
+	return &auth.GetProfileResponse{
+		Base: utils.SuccessResponse("Get Profile success"),
 	}, nil
 }
 
