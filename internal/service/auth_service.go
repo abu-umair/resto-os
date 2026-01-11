@@ -137,7 +137,7 @@ func (as *authService) Logout(ctx context.Context, request *auth.LogoutRequest) 
 		return nil, err
 	}
 
-	tokenClaims, err := jwtentity.GetClaimsFromToken(jwtToken)
+	tokenClaims, err := jwtentity.GetClaimsFromContext(ctx)
 
 	if err != nil {
 		return nil, err
@@ -212,9 +212,9 @@ func (as *authService) ChangePassword(ctx context.Context, request *auth.ChangeP
 
 func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error) {
 	//* Get data token
-	claims, ok := ctx.Value(jwtentity.JwtEntityContextKeyValue).(*jwtentity.JwtClaims)
-	if !ok {
-		return nil, utils.UnauthenticatedResponse()
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
 	}
 
 	//* Ambil data dari DB
@@ -230,9 +230,7 @@ func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileR
 		}, nil
 	}
 
-	//* Buat Response
-
-	//* Kirim response
+	//* Buat/Kirim Response
 	return &auth.GetProfileResponse{
 		Base:        utils.SuccessResponse("Get Profile success"),
 		UserId:      claims.Subject,
