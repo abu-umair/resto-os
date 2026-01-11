@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"time"
 
 	"github.com/abu-umair/lms-be-microservice/internal/entity"
 )
@@ -11,6 +12,7 @@ import (
 type IAuthRepository interface {
 	GetUserByEmail(ctx context.Context, email string) (*entity.Users, error) //?ctx: mengakses DB nya. User: entitynya (table di DB, terhubung di entity), (User, error) adalah return data atau error
 	InsertUser(ctx context.Context, user *entity.Users) error
+	UpdateUserPassword(ctx context.Context, userId string, hashedPassword string, updatedBy string) error
 }
 
 type authRepository struct {
@@ -61,6 +63,23 @@ func (ar *authRepository) InsertUser(ctx context.Context, user *entity.Users) er
 		user.DeletedAt,
 		user.DeletedBy,
 		user.IsDeleted,
+	)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (ar *authRepository) UpdateUserPassword(ctx context.Context, userId string, hashedPassword string, updatedBy string) error {
+	_, err := ar.db.ExecContext(
+		ctx,
+		"UPDATE users SET password = $1, updated_at = $2, updated_by = $3 WHERE id = $4",
+		hashedPassword,
+		time.Now(),
+		updatedBy,
+		userId,
 	)
 
 	if err != nil {
