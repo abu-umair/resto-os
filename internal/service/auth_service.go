@@ -218,6 +218,17 @@ func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileR
 	}
 
 	//* Ambil data dari DB
+	user, err := as.authRepository.GetUserByEmail(ctx, claims.Email)
+
+	if err != nil {
+		return nil, err
+	}
+
+	if user == nil {
+		return &auth.GetProfileResponse{
+			Base: utils.BadRequestResponse("User doesn't exist"),
+		}, nil
+	}
 
 	//* Buat Response
 
