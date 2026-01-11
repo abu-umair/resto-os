@@ -239,7 +239,7 @@ func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileR
 		FullName:    claims.FullName,
 		Email:       claims.Email,
 		RoleCode:    claims.Role,
-		MemberSince: timestamppb.Now(),
+		MemberSince: timestamppb.New(user.CreatedAt),
 	}, nil
 }
 

@@ -20,7 +20,7 @@ type authRepository struct {
 }
 
 func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*entity.Users, error) {
-	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code FROM users WHERE email = $1 AND is_deleted = false", email)
+	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code, created_at FROM users WHERE email = $1 AND is_deleted = false", email)
 
 	if row.Err() != nil {
 		return nil, row.Err()
@@ -33,6 +33,7 @@ func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*en
 		&user.Password,
 		&user.FullName,
 		&user.RoleCode,
+		&user.CreatedAt,
 	)
 
 	if err != nil {
