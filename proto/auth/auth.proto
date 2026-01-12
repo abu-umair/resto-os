@@ -15,6 +15,7 @@ service AuthService {
   rpc Logout(LogoutRequest) returns (LogoutResponse);
   rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
   rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
+  rpc Verify(VerifyRequest) returns (VerifyResponse);
 }
 
 message RegisterRequest {
@@ -68,4 +69,13 @@ message GetProfileResponse {
   string email = 4;
   string role_code = 5;
   google.protobuf.Timestamp member_since = 6;
+  google.protobuf.Timestamp verified_at = 7;
+}
+
+message VerifyRequest { 
+
+}
+
+message VerifyResponse { 
+  common.BaseResponse base = 1;
 }

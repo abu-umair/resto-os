@@ -26,6 +26,7 @@ type IAuthService interface {
 	Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error)
 	ChangePassword(ctx context.Context, request *auth.ChangePasswordRequest) (*auth.ChangePasswordResponse, error)
 	GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error)
+	Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error)
 }
 
 type authService struct {
@@ -231,13 +232,60 @@ func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileR
 	}
 
 	//* Buat/Kirim Response
+	// ? apakah user sudah terverifikasi atau belum
+	var verifiedAt *timestamppb.Timestamp //?default-nya nil
+	if user.VerifiedAt != nil {
+		verifiedAt = timestamppb.New(*user.VerifiedAt)
+	}
+
 	return &auth.GetProfileResponse{
 		Base:        utils.SuccessResponse("Get Profile success"),
 		UserId:      claims.Subject,
 		FullName:    claims.FullName,
 		Email:       claims.Email,
 		RoleCode:    claims.Role,
+		VerifiedAt:  verifiedAt, //?tidak akan tampil jika nil
 		MemberSince: timestamppb.New(user.CreatedAt),
+	}, nil
+}
+
+func (as *authService) Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error) {
+	//* Get data token
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	//* Ambil data dari DB
+	user, err := as.authRepository.GetUserByEmail(ctx, claims.Email)
+
+	if err != nil {
+		return nil, err
+	}
+
+	if user == nil {
+		return &auth.VerifyResponse{
+			Base: utils.BadRequestResponse("User doesn't exist"),
+		}, nil
+	}
+
+	//* VerifyEmail
+	//? jika sudah verifikasi, kembalikan error
+	if user.VerifiedAt != nil {
+		return &auth.VerifyResponse{
+			Base: utils.BadRequestResponse("Email already verified"),
+		}, nil
+	}
+
+	//? jika belum verifikasi, update verified_at
+	err = as.authRepository.MarkAsVerified(ctx, user.Id)
+	if err != nil {
+		return nil, err
+	}
+
+	//* Buat/Kirim Response
+	return &auth.VerifyResponse{
+		Base: utils.SuccessResponse("Verify success"),
 	}, nil
 }
 

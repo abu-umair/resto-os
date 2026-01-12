@@ -3,8 +3,8 @@ package entity
 import "time"
 
 const ( //? kebutuhan di layer service (insert ke DB)
-	UserRoleUser = "user"
-	UserRoleAdmin    = "admin"
+	UserRoleUser  = "user"
+	UserRoleAdmin = "admin"
 )
 
 type UserRoles struct {
@@ -21,16 +21,17 @@ type UserRoles struct {
 }
 
 type Users struct {
-	Id        string
-	FullName  string
-	Email     string
-	Password  string
-	RoleCode  string
-	CreatedAt time.Time
-	CreatedBy *string
-	UpdatedAt time.Time
-	UpdatedBy *string
-	DeletedAt time.Time
-	DeletedBy *string
-	IsDeleted bool
+	Id         string
+	FullName   string
+	Email      string
+	Password   string
+	RoleCode   string
+	VerifiedAt *time.Time
+	CreatedAt  time.Time
+	CreatedBy  *string
+	UpdatedAt  time.Time
+	UpdatedBy  *string
+	DeletedAt  time.Time
+	DeletedBy  *string
+	IsDeleted  bool
 }

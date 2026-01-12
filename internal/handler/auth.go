@@ -97,8 +97,17 @@ func (sh *authHandler) ChangePassword(ctx context.Context, request *auth.ChangeP
 }
 
 func (sh *authHandler) GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error) {
-	//? langsung proses (tidak ada inputan) 
+	//? langsung proses (tidak ada inputan)
 	res, err := sh.authService.GetProfile(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+
+	return res, nil
+}
+
+func (sh *authHandler) Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error) {
+	res, err := sh.authService.Verify(ctx, request)
 	if err != nil {
 		return nil, err
 	}

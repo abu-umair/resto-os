@@ -13,6 +13,7 @@ type IAuthRepository interface {
 	GetUserByEmail(ctx context.Context, email string) (*entity.Users, error) //?ctx: mengakses DB nya. User: entitynya (table di DB, terhubung di entity), (User, error) adalah return data atau error
 	InsertUser(ctx context.Context, user *entity.Users) error
 	UpdateUserPassword(ctx context.Context, userId string, hashedPassword string, updatedBy string) error
+	MarkAsVerified(ctx context.Context, userId string) error
 }
 
 type authRepository struct {
@@ -20,7 +21,7 @@ type authRepository struct {
 }
 
 func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*entity.Users, error) {
-	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code, created_at FROM users WHERE email = $1 AND is_deleted = false", email)
+	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code, created_at,verified_at FROM users WHERE email = $1 AND is_deleted = false", email)
 
 	if row.Err() != nil {
 		return nil, row.Err()
@@ -34,6 +35,7 @@ func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*en
 		&user.FullName,
 		&user.RoleCode,
 		&user.CreatedAt,
+		&user.VerifiedAt,
 	)
 
 	if err != nil {
@@ -80,6 +82,21 @@ func (ar *authRepository) UpdateUserPassword(ctx context.Context, userId string,
 		hashedPassword,
 		time.Now(),
 		updatedBy,
+		userId,
+	)
+
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (ar *authRepository) MarkAsVerified(ctx context.Context, userId string) error {
+	_, err := ar.db.ExecContext(
+		ctx,
+		"UPDATE users SET verified_at = $1 WHERE id = $2",
+		time.Now(),
 		userId,
 	)
 
