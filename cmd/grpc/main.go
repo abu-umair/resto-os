@@ -36,8 +36,15 @@ func main() {
 
 	authMiddleware := grpcmiddleware.NewAuthMiddleware(cacheService)
 
+	emailService := service.NewEmailSender(
+		"sandbox.smtp.mailtrap.io",
+		2525,
+		"37f5838d8d81ab",
+		"041576603c2bd7",
+	)
+
 	authRepository := repository.NewAuthRepository(db)
-	authService := service.NewAuthService(authRepository, cacheService)
+	authService := service.NewAuthService(authRepository, cacheService, emailService)
 	authHandler := handler.NewAuthHandler(authService)
 
 	serv := grpc.NewServer(

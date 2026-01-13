@@ -96,9 +96,20 @@ func (sh *authHandler) ChangePassword(ctx context.Context, request *auth.ChangeP
 	return res, nil
 }
 
+
 func (sh *authHandler) GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error) {
 	//? langsung proses (tidak ada inputan)
 	res, err := sh.authService.GetProfile(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+	
+	return res, nil
+}
+
+func (sh *authHandler) RequestOTP(ctx context.Context, request *auth.RequestOTPRequest) (*auth.RequestOTPResponse, error) {
+	//? langsung proses (tidak ada inputan)
+	res, err := sh.authService.RequestOTP(ctx, request)
 	if err != nil {
 		return nil, err
 	}
@@ -107,6 +118,17 @@ func (sh *authHandler) GetProfile(ctx context.Context, request *auth.GetProfileR
 }
 
 func (sh *authHandler) Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error) {
+	validationErrors, err := utils.CheckValidation(request)
+	if err != nil {
+		return nil, err
+	}
+
+	if validationErrors != nil {
+		return &auth.VerifyResponse{
+			Base: utils.ValidationErrorResponse(validationErrors),
+		}, nil
+	}
+
 	res, err := sh.authService.Verify(ctx, request)
 	if err != nil {
 		return nil, err

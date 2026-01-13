@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"time"
 
@@ -26,12 +27,14 @@ type IAuthService interface {
 	Logout(ctx context.Context, request *auth.LogoutRequest) (*auth.LogoutResponse, error)
 	ChangePassword(ctx context.Context, request *auth.ChangePasswordRequest) (*auth.ChangePasswordResponse, error)
 	GetProfile(ctx context.Context, request *auth.GetProfileRequest) (*auth.GetProfileResponse, error)
+	RequestOTP(ctx context.Context, request *auth.RequestOTPRequest) (*auth.RequestOTPResponse, error)
 	Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error)
 }
 
 type authService struct {
 	authRepository repository.IAuthRepository
-	cacheService   *gocache.Cache
+	cacheService   *gocache.Cache // Bisa digunakan nanti saat pindah ke Redis
+	messageSender  IMessageSender // Untuk fleksibilitas Email/WA
 }
 
 func (as *authService) Register(ctx context.Context, request *auth.RegisterRequest) (*auth.RegisterResponse, error) {
@@ -249,6 +252,41 @@ func (as *authService) GetProfile(ctx context.Context, request *auth.GetProfileR
 	}, nil
 }
 
+// ! Method tambahan untuk Request/Resend OTP
+func (as *authService) RequestOTP(ctx context.Context, request *auth.RequestOTPRequest) (*auth.RequestOTPResponse, error) {
+	//* Get data token
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	//* Generate 6 angka random
+	code := utils.GenerateSecureOTP(6)
+
+	//* Simpan ke DB (Postgres)
+	otp := &entity.UserOTP{
+		Email:     claims.Email,
+		OTPCode:   code,
+		ExpiredAt: time.Now().Add(5 * time.Minute),
+	}
+	as.authRepository.UpsertOTP(ctx, otp)
+
+	//* Kirim via Email (lewat interface)
+	subject := "Kode Verifikasi OTP Anda"
+	htmlBody := utils.GetOTPEmailTemplate(code)
+	go func() {
+		errSend := as.messageSender.Send(claims.Email, subject, htmlBody)
+		if errSend != nil {
+			// Log error kirim email di sini (misal pakai logrus/zap)
+			fmt.Printf("Error sending email to %s: %v\n", claims.Email, errSend)
+		}
+	}()
+
+	return &auth.RequestOTPResponse{
+		Base: utils.SuccessResponse("Send or Resend OTP success"),
+	}, nil
+}
+
 func (as *authService) Verify(ctx context.Context, request *auth.VerifyRequest) (*auth.VerifyResponse, error) {
 	//* Get data token
 	claims, err := jwtentity.GetClaimsFromContext(ctx)
@@ -256,9 +294,30 @@ func (as *authService) Verify(ctx context.Context, request *auth.VerifyRequest) 
 		return nil, err
 	}
 
-	//* Ambil data dari DB
-	user, err := as.authRepository.GetUserByEmail(ctx, claims.Email)
+	// * Get OTP From repo
+	otpData, err := as.authRepository.GetOTPByEmail(ctx, claims.Email)
+	if err != nil {
+		return &auth.VerifyResponse{
+			Base: utils.BadRequestResponse("OTP tidak ditemukan atau kadaluarsa"),
+		}, nil
+	}
 
+	//* Cek Expiry
+	if time.Now().After(otpData.ExpiredAt) {
+		return &auth.VerifyResponse{
+			Base: utils.BadRequestResponse("OTP sudah kadaluarsa"),
+		}, nil
+	}
+
+	//* Cek Kecocokan Kode
+	if otpData.OTPCode != request.CodeOtp {
+		return &auth.VerifyResponse{
+			Base: utils.BadRequestResponse("kode OTP salah"),
+		}, nil
+	}
+
+	//* Update User jadi Verified
+	user, err := as.authRepository.GetUserByEmail(ctx, claims.Email)
 	if err != nil {
 		return nil, err
 	}
@@ -283,15 +342,19 @@ func (as *authService) Verify(ctx context.Context, request *auth.VerifyRequest) 
 		return nil, err
 	}
 
+	//* Hapus OTP setelah berhasil
+	as.authRepository.DeleteOTP(ctx, claims.Email)
+
 	//* Buat/Kirim Response
 	return &auth.VerifyResponse{
 		Base: utils.SuccessResponse("Verify success"),
 	}, nil
 }
 
-func NewAuthService(authRepository repository.IAuthRepository, cacheService *gocache.Cache) IAuthService {
+func NewAuthService(authRepository repository.IAuthRepository, cacheService *gocache.Cache, sender IMessageSender) IAuthService {
 	return &authService{
 		authRepository: authRepository,
 		cacheService:   cacheService,
+		messageSender:  sender,
 	}
 }

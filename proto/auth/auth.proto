@@ -16,6 +16,7 @@ service AuthService {
   rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
   rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
   rpc Verify(VerifyRequest) returns (VerifyResponse);
+  rpc RequestOTP(RequestOTPRequest) returns (RequestOTPResponse);
 }
 
 message RegisterRequest {
@@ -73,9 +74,19 @@ message GetProfileResponse {
 }
 
 message VerifyRequest { 
+  string code_otp = 1 [(buf.validate.field).string = { min_len: 6, max_len: 6 }];
 
 }
 
 message VerifyResponse { 
+  common.BaseResponse base = 1;
+
+}
+
+message RequestOTPRequest { 
+
+}
+
+message RequestOTPResponse { 
   common.BaseResponse base = 1;
 }

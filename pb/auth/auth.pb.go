@@ -555,6 +555,7 @@ func (x *GetProfileResponse) GetVerifiedAt() *timestamppb.Timestamp {
 
 type VerifyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	CodeOtp       string                 `protobuf:"bytes,1,opt,name=code_otp,json=codeOtp,proto3" json:"code_otp,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -587,6 +588,13 @@ func (x *VerifyRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use VerifyRequest.ProtoReflect.Descriptor instead.
 func (*VerifyRequest) Descriptor() ([]byte, []int) {
 	return file_auth_auth_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *VerifyRequest) GetCodeOtp() string {
+	if x != nil {
+		return x.CodeOtp
+	}
+	return ""
 }
 
 type VerifyResponse struct {
@@ -627,6 +635,86 @@ func (*VerifyResponse) Descriptor() ([]byte, []int) {
 }
 
 func (x *VerifyResponse) GetBase() *common.BaseResponse {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+type RequestOTPRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestOTPRequest) Reset() {
+	*x = RequestOTPRequest{}
+	mi := &file_auth_auth_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestOTPRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestOTPRequest) ProtoMessage() {}
+
+func (x *RequestOTPRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_auth_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestOTPRequest.ProtoReflect.Descriptor instead.
+func (*RequestOTPRequest) Descriptor() ([]byte, []int) {
+	return file_auth_auth_proto_rawDescGZIP(), []int{12}
+}
+
+type RequestOTPResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Base          *common.BaseResponse   `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestOTPResponse) Reset() {
+	*x = RequestOTPResponse{}
+	mi := &file_auth_auth_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestOTPResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestOTPResponse) ProtoMessage() {}
+
+func (x *RequestOTPResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_auth_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestOTPResponse.ProtoReflect.Descriptor instead.
+func (*RequestOTPResponse) Descriptor() ([]byte, []int) {
+	return file_auth_auth_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *RequestOTPResponse) GetBase() *common.BaseResponse {
 	if x != nil {
 		return x.Base
 	}
@@ -676,10 +764,14 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\trole_code\x18\x05 \x01(\tR\broleCode\x12=\n" +
 	"\fmember_since\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vmemberSince\x12;\n" +
 	"\vverified_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"verifiedAt\"\x0f\n" +
-	"\rVerifyRequest\":\n" +
+	"verifiedAt\"5\n" +
+	"\rVerifyRequest\x12$\n" +
+	"\bcode_otp\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x06\x18\x06R\acodeOtp\":\n" +
 	"\x0eVerifyResponse\x12(\n" +
-	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base2\xf2\x02\n" +
+	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\"\x13\n" +
+	"\x11RequestOTPRequest\">\n" +
+	"\x12RequestOTPResponse\x12(\n" +
+	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base2\xb3\x03\n" +
 	"\vAuthService\x129\n" +
 	"\bRegister\x12\x15.auth.RegisterRequest\x1a\x16.auth.RegisterResponse\x120\n" +
 	"\x05Login\x12\x12.auth.LoginRequest\x1a\x13.auth.LoginResponse\x123\n" +
@@ -687,7 +779,9 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\x0eChangePassword\x12\x1b.auth.ChangePasswordRequest\x1a\x1c.auth.ChangePasswordResponse\x12?\n" +
 	"\n" +
 	"GetProfile\x12\x17.auth.GetProfileRequest\x1a\x18.auth.GetProfileResponse\x123\n" +
-	"\x06Verify\x12\x13.auth.VerifyRequest\x1a\x14.auth.VerifyResponseB2Z0github.com/abu-umair/lms-be-microservice/pb/authb\x06proto3"
+	"\x06Verify\x12\x13.auth.VerifyRequest\x1a\x14.auth.VerifyResponse\x12?\n" +
+	"\n" +
+	"RequestOTP\x12\x17.auth.RequestOTPRequest\x1a\x18.auth.RequestOTPResponseB2Z0github.com/abu-umair/lms-be-microservice/pb/authb\x06proto3"
 
 var (
 	file_auth_auth_proto_rawDescOnce sync.Once
@@ -701,7 +795,7 @@ func file_auth_auth_proto_rawDescGZIP() []byte {
 	return file_auth_auth_proto_rawDescData
 }
 
-var file_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_auth_auth_proto_goTypes = []any{
 	(*RegisterRequest)(nil),        // 0: auth.RegisterRequest
 	(*RegisterResponse)(nil),       // 1: auth.RegisterResponse
@@ -715,35 +809,40 @@ var file_auth_auth_proto_goTypes = []any{
 	(*GetProfileResponse)(nil),     // 9: auth.GetProfileResponse
 	(*VerifyRequest)(nil),          // 10: auth.VerifyRequest
 	(*VerifyResponse)(nil),         // 11: auth.VerifyResponse
-	(*common.BaseResponse)(nil),    // 12: common.BaseResponse
-	(*timestamppb.Timestamp)(nil),  // 13: google.protobuf.Timestamp
+	(*RequestOTPRequest)(nil),      // 12: auth.RequestOTPRequest
+	(*RequestOTPResponse)(nil),     // 13: auth.RequestOTPResponse
+	(*common.BaseResponse)(nil),    // 14: common.BaseResponse
+	(*timestamppb.Timestamp)(nil),  // 15: google.protobuf.Timestamp
 }
 var file_auth_auth_proto_depIdxs = []int32{
-	12, // 0: auth.RegisterResponse.base:type_name -> common.BaseResponse
-	12, // 1: auth.LoginResponse.base:type_name -> common.BaseResponse
-	12, // 2: auth.LogoutResponse.base:type_name -> common.BaseResponse
-	12, // 3: auth.ChangePasswordResponse.base:type_name -> common.BaseResponse
-	12, // 4: auth.GetProfileResponse.base:type_name -> common.BaseResponse
-	13, // 5: auth.GetProfileResponse.member_since:type_name -> google.protobuf.Timestamp
-	13, // 6: auth.GetProfileResponse.verified_at:type_name -> google.protobuf.Timestamp
-	12, // 7: auth.VerifyResponse.base:type_name -> common.BaseResponse
-	0,  // 8: auth.AuthService.Register:input_type -> auth.RegisterRequest
-	2,  // 9: auth.AuthService.Login:input_type -> auth.LoginRequest
-	4,  // 10: auth.AuthService.Logout:input_type -> auth.LogoutRequest
-	6,  // 11: auth.AuthService.ChangePassword:input_type -> auth.ChangePasswordRequest
-	8,  // 12: auth.AuthService.GetProfile:input_type -> auth.GetProfileRequest
-	10, // 13: auth.AuthService.Verify:input_type -> auth.VerifyRequest
-	1,  // 14: auth.AuthService.Register:output_type -> auth.RegisterResponse
-	3,  // 15: auth.AuthService.Login:output_type -> auth.LoginResponse
-	5,  // 16: auth.AuthService.Logout:output_type -> auth.LogoutResponse
-	7,  // 17: auth.AuthService.ChangePassword:output_type -> auth.ChangePasswordResponse
-	9,  // 18: auth.AuthService.GetProfile:output_type -> auth.GetProfileResponse
-	11, // 19: auth.AuthService.Verify:output_type -> auth.VerifyResponse
-	14, // [14:20] is the sub-list for method output_type
-	8,  // [8:14] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	14, // 0: auth.RegisterResponse.base:type_name -> common.BaseResponse
+	14, // 1: auth.LoginResponse.base:type_name -> common.BaseResponse
+	14, // 2: auth.LogoutResponse.base:type_name -> common.BaseResponse
+	14, // 3: auth.ChangePasswordResponse.base:type_name -> common.BaseResponse
+	14, // 4: auth.GetProfileResponse.base:type_name -> common.BaseResponse
+	15, // 5: auth.GetProfileResponse.member_since:type_name -> google.protobuf.Timestamp
+	15, // 6: auth.GetProfileResponse.verified_at:type_name -> google.protobuf.Timestamp
+	14, // 7: auth.VerifyResponse.base:type_name -> common.BaseResponse
+	14, // 8: auth.RequestOTPResponse.base:type_name -> common.BaseResponse
+	0,  // 9: auth.AuthService.Register:input_type -> auth.RegisterRequest
+	2,  // 10: auth.AuthService.Login:input_type -> auth.LoginRequest
+	4,  // 11: auth.AuthService.Logout:input_type -> auth.LogoutRequest
+	6,  // 12: auth.AuthService.ChangePassword:input_type -> auth.ChangePasswordRequest
+	8,  // 13: auth.AuthService.GetProfile:input_type -> auth.GetProfileRequest
+	10, // 14: auth.AuthService.Verify:input_type -> auth.VerifyRequest
+	12, // 15: auth.AuthService.RequestOTP:input_type -> auth.RequestOTPRequest
+	1,  // 16: auth.AuthService.Register:output_type -> auth.RegisterResponse
+	3,  // 17: auth.AuthService.Login:output_type -> auth.LoginResponse
+	5,  // 18: auth.AuthService.Logout:output_type -> auth.LogoutResponse
+	7,  // 19: auth.AuthService.ChangePassword:output_type -> auth.ChangePasswordResponse
+	9,  // 20: auth.AuthService.GetProfile:output_type -> auth.GetProfileResponse
+	11, // 21: auth.AuthService.Verify:output_type -> auth.VerifyResponse
+	13, // 22: auth.AuthService.RequestOTP:output_type -> auth.RequestOTPResponse
+	16, // [16:23] is the sub-list for method output_type
+	9,  // [9:16] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_auth_auth_proto_init() }
@@ -757,7 +856,7 @@ func file_auth_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_auth_proto_rawDesc), len(file_auth_auth_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
