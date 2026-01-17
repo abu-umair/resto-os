@@ -260,6 +260,19 @@ func (as *authService) RequestOTP(ctx context.Context, request *auth.RequestOTPR
 		return nil, err
 	}
 
+	//* --- LOGIKA RATE LIMITING ---
+	lastOTP, err := as.authRepository.GetOTPByEmail(ctx, claims.Email)
+	if err == nil { //? Jika data ditemukan
+		//? Cek apakah permintaan terakhir kurang dari 60 detik yang lalu
+		if time.Since(lastOTP.CreatedAt).Seconds() < 60 {
+			remaining := 60 - int(time.Since(lastOTP.CreatedAt).Seconds())
+
+			return &auth.RequestOTPResponse{
+				Base: utils.BadRequestResponse(fmt.Sprintf("Silakan tunggu %d detik lagi untuk meminta kode baru", remaining)),
+			}, nil
+		}
+	}
+
 	//* Generate 6 angka random
 	code := utils.GenerateSecureOTP(6)
 
@@ -268,6 +281,7 @@ func (as *authService) RequestOTP(ctx context.Context, request *auth.RequestOTPR
 		Email:     claims.Email,
 		OTPCode:   code,
 		ExpiredAt: time.Now().Add(5 * time.Minute),
+		CreatedAt: time.Now(),
 	}
 	as.authRepository.UpsertOTP(ctx, otp)
 

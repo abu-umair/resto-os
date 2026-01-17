@@ -114,17 +114,17 @@ func (ar *authRepository) MarkAsVerified(ctx context.Context, userId string) err
 
 func (r *authRepository) UpsertOTP(ctx context.Context, otp *entity.UserOTP) error {
 	query := `
-        INSERT INTO user_otps (email, otp_code, expired_at)
-        VALUES ($1, $2, $3)
-        ON CONFLICT (email) DO UPDATE SET otp_code = $2, expired_at = $3`
-	_, err := r.db.ExecContext(ctx, query, otp.Email, otp.OTPCode, otp.ExpiredAt)
+        INSERT INTO user_otps (email, otp_code, expired_at, created_at)
+        VALUES ($1, $2, $3, $4)
+        ON CONFLICT (email) DO UPDATE SET otp_code = $2, expired_at = $3, created_at = $4`
+	_, err := r.db.ExecContext(ctx, query, otp.Email, otp.OTPCode, otp.ExpiredAt, otp.CreatedAt)
 	return err
 }
 
 func (ar *authRepository) GetOTPByEmail(ctx context.Context, email string) (*entity.UserOTP, error) {
 	var otp entity.UserOTP
-	query := "SELECT email, otp_code, expired_at FROM user_otps WHERE email = $1"
-	err := ar.db.QueryRowContext(ctx, query, email).Scan(&otp.Email, &otp.OTPCode, &otp.ExpiredAt)
+	query := "SELECT email, otp_code, expired_at,created_at FROM user_otps WHERE email = $1"
+	err := ar.db.QueryRowContext(ctx, query, email).Scan(&otp.Email, &otp.OTPCode, &otp.ExpiredAt, &otp.CreatedAt)
 	return &otp, err
 }
 
