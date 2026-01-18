@@ -31,7 +31,7 @@ type Users struct {
 	CreatedBy  *string
 	UpdatedAt  time.Time
 	UpdatedBy  *string
-	DeletedAt  time.Time
+	DeletedAt  *time.Time
 	DeletedBy  *string
-	IsDeleted  bool
+	// IsDeleted  bool
 }

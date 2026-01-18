@@ -26,7 +26,7 @@ type authRepository struct {
 }
 
 func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*entity.Users, error) {
-	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code, created_at,verified_at FROM users WHERE email = $1 AND is_deleted = false", email)
+	row := ar.db.QueryRowContext(ctx, "SELECT id, email, password, full_name, role_code, created_at,verified_at FROM users WHERE email = $1 AND deleted_at IS NULL", email)
 
 	if row.Err() != nil {
 		return nil, row.Err()
@@ -56,8 +56,8 @@ func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*en
 func (ar *authRepository) InsertUser(ctx context.Context, user *entity.Users) error {
 	_, err := ar.db.ExecContext(
 		ctx,
-		`INSERT INTO users (id, full_name, email, password, role_code, created_at, created_by, updated_at, updated_by, deleted_at,deleted_by, is_deleted)
-                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+		`INSERT INTO users (id, full_name, email, password, role_code, created_at, created_by, updated_at, updated_by, deleted_by)
+                VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
 
 		user.Id,
 		user.FullName,
@@ -68,9 +68,7 @@ func (ar *authRepository) InsertUser(ctx context.Context, user *entity.Users) er
 		user.CreatedBy,
 		user.UpdatedAt,
 		user.UpdatedBy,
-		user.DeletedAt,
 		user.DeletedBy,
-		user.IsDeleted,
 	)
 
 	if err != nil {
