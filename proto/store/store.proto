@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package store;
+
+import "common/base_response.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/abu-umair/resto-microservice/pb/auth";
+
+
+service StoreService {
+    rpc CreateStore (CreateStoreRequest) returns (CreateStoreResponse);
+}
+
+message CreateStoreRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1, 
+    max_len: 255
+  }];
+
+  string address = 2 [(buf.validate.field).string = {
+    max_len: 1000 
+  }];
+}
+
+message CreateStoreResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+//   string name = 3;
+//   string address = 4;
+
+}
