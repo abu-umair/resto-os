@@ -4,7 +4,7 @@ import (
 	"errors"
 
 	"buf.build/go/protovalidate"
-	"github.com/abu-umair/lms-be-microservice/pb/common"
+	"github.com/abu-umair/resto-microservice/pb/common"
 	"google.golang.org/protobuf/proto"
 )
 

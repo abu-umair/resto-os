@@ -6,7 +6,7 @@ import "common/base_response.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/abu-umair/lms-be-microservice/pb/auth";
+option go_package = "github.com/abu-umair/resto-microservice/pb/auth";
 
 
 service AuthService {

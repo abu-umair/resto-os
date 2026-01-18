@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/abu-umair/lms-be-microservice/internal/entity"
+	"github.com/abu-umair/resto-microservice/internal/entity"
 )
 
 type IAuthRepository interface {

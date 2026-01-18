@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 
-	"github.com/abu-umair/lms-be-microservice/internal/service"
-	"github.com/abu-umair/lms-be-microservice/internal/utils"
-	"github.com/abu-umair/lms-be-microservice/pb/auth"
+	"github.com/abu-umair/resto-microservice/internal/service"
+	"github.com/abu-umair/resto-microservice/internal/utils"
+	"github.com/abu-umair/resto-microservice/pb/auth"
 )
 
 type authHandler struct {

@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/abu-umair/lms-be-microservice/internal/utils"
+	"github.com/abu-umair/resto-microservice/internal/utils"
 	"google.golang.org/grpc/metadata"
 )
 

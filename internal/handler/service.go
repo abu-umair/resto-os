@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/abu-umair/lms-be-microservice/internal/utils"
-	"github.com/abu-umair/lms-be-microservice/pb/service"
+	"github.com/abu-umair/resto-microservice/internal/utils"
+	"github.com/abu-umair/resto-microservice/pb/service"
 )
 
 type serviceHandler struct {

@@ -1,7 +1,7 @@
 package utils //?agar bisa direuse
 
 import (
-	"github.com/abu-umair/lms-be-microservice/pb/common"
+	"github.com/abu-umair/resto-microservice/pb/common"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

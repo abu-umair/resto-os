@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option go_package = "github.com/abu-umair/lms-be-microservice/pb/common";
+option go_package = "github.com/abu-umair/resto-microservice/pb/common";
 
 package common;
 

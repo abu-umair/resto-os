@@ -4,8 +4,8 @@ import (
 	"context"
 	"log"
 
-	jwtentity "github.com/abu-umair/lms-be-microservice/internal/entity/jwt"
-	"github.com/abu-umair/lms-be-microservice/internal/utils"
+	jwtentity "github.com/abu-umair/resto-microservice/internal/entity/jwt"
+	"github.com/abu-umair/resto-microservice/internal/utils"
 	gocache "github.com/patrickmn/go-cache"
 	"google.golang.org/grpc"
 )

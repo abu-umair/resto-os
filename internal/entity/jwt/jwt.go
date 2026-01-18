@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/abu-umair/lms-be-microservice/internal/utils"
+	"github.com/abu-umair/resto-microservice/internal/utils"
 	"github.com/golang-jwt/jwt/v5"
 )
 
