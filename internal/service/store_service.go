@@ -2,12 +2,14 @@ package service
 
 import (
 	"context"
+	"time"
 
 	"github.com/abu-umair/resto-microservice/internal/entity"
 	jwtentity "github.com/abu-umair/resto-microservice/internal/entity/jwt"
 	"github.com/abu-umair/resto-microservice/internal/repository"
 	"github.com/abu-umair/resto-microservice/internal/utils"
 	"github.com/abu-umair/resto-microservice/pb/store"
+	"github.com/google/uuid"
 )
 
 type IStoreService interface {
@@ -31,6 +33,21 @@ func (ss *storeService) CreateStore(ctx context.Context, request *store.CreateSt
 	}
 
 	// *apakah image ada
+
+	// *insert ke DB
+	storeEntity := entity.Store{
+		Id:            uuid.NewString(),
+		Name:          request.Name,
+		Address:       request.Address,
+		ImageFileName: request.ImageFileName,
+		CreatedAt:     time.Now(),
+		CreatedBy:     claims.FullName,
+	}
+
+	err = ss.storeRepository.CreateNewStore(ctx, &storeEntity)
+	if err != nil {
+		return nil, err
+	}
 
 	// *success
 	return &store.CreateStoreResponse{

@@ -27,6 +27,7 @@ type CreateStoreRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	ImageFileName string                 `protobuf:"bytes,3,opt,name=image_file_name,json=imageFileName,proto3" json:"image_file_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -71,6 +72,13 @@ func (x *CreateStoreRequest) GetName() string {
 func (x *CreateStoreRequest) GetAddress() string {
 	if x != nil {
 		return x.Address
+	}
+	return ""
+}
+
+func (x *CreateStoreRequest) GetImageFileName() string {
+	if x != nil {
+		return x.ImageFileName
 	}
 	return ""
 }
@@ -131,11 +139,13 @@ var File_store_store_proto protoreflect.FileDescriptor
 
 const file_store_store_proto_rawDesc = "" +
 	"\n" +
-	"\x11store/store.proto\x12\x05store\x1a\x1acommon/base_response.proto\x1a\x1bbuf/validate/validate.proto\"X\n" +
+	"\x11store/store.proto\x12\x05store\x1a\x1acommon/base_response.proto\x1a\x1bbuf/validate/validate.proto\"\x8c\x01\n" +
 	"\x12CreateStoreRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\x12\"\n" +
-	"\aaddress\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xe8\aR\aaddress\"O\n" +
+	"\aaddress\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xe8\aR\aaddress\x122\n" +
+	"\x0fimage_file_name\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\rimageFileName\"O\n" +
 	"\x13CreateStoreResponse\x12(\n" +
 	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id2T\n" +

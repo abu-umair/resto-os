@@ -12,6 +12,7 @@ import (
 	"github.com/abu-umair/resto-microservice/internal/repository"
 	"github.com/abu-umair/resto-microservice/internal/service"
 	"github.com/abu-umair/resto-microservice/pb/auth"
+	"github.com/abu-umair/resto-microservice/pb/store"
 	"github.com/abu-umair/resto-microservice/pkg/database"
 	"github.com/joho/godotenv"
 	gocache "github.com/patrickmn/go-cache"
@@ -47,6 +48,10 @@ func main() {
 	authService := service.NewAuthService(authRepository, cacheService, emailService)
 	authHandler := handler.NewAuthHandler(authService)
 
+	storeRepository := repository.NewStoreRepository(db)
+	storeService := service.NewStoreService(storeRepository)
+	storeHandler := handler.NewStoreHandler(storeService)
+
 	serv := grpc.NewServer(
 		grpc.ChainUnaryInterceptor(
 			grpcmiddleware.ErrorMiddleware,
@@ -55,6 +60,7 @@ func main() {
 	)
 
 	auth.RegisterAuthServiceServer(serv, authHandler)
+	store.RegisterStoreServiceServer(serv, storeHandler)
 
 	if os.Getenv("ENVIRONMENT") == "dev" {
 		reflection.Register(serv)
