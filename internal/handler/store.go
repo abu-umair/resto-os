@@ -1,0 +1,42 @@
+package handler
+
+import (
+	"context"
+
+	"github.com/abu-umair/resto-microservice/internal/service"
+	"github.com/abu-umair/resto-microservice/internal/utils"
+	"github.com/abu-umair/resto-microservice/pb/store"
+)
+
+type storeHandler struct {
+	store.UnimplementedStoreServiceServer
+
+	storeService service.IStoreService //? layer service
+}
+
+func (sh *storeHandler) CreateStore(ctx context.Context, request *store.CreateStoreRequest) (*store.CreateStoreResponse, error) {
+	//? validasi request
+	validationErrors, err := utils.CheckValidation(request)
+	if err != nil {
+		return nil, err
+	}
+
+	if validationErrors != nil {
+		return &store.CreateStoreResponse{
+			Base: utils.ValidationErrorResponse(validationErrors),
+		}, nil
+	}
+
+	res, err := sh.storeService.CreateStore(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+
+	return res, nil
+}
+
+func NewStoreHandler(storeService service.IStoreService) *storeHandler {
+	return &storeHandler{
+		storeService: storeService,
+	}
+}
