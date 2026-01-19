@@ -4,7 +4,7 @@
 // 	protoc        v6.31.1
 // source: store/store.proto
 
-package auth
+package store
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
@@ -140,7 +140,7 @@ const file_store_store_proto_rawDesc = "" +
 	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id2T\n" +
 	"\fStoreService\x12D\n" +
-	"\vCreateStore\x12\x19.store.CreateStoreRequest\x1a\x1a.store.CreateStoreResponseB1Z/github.com/abu-umair/resto-microservice/pb/authb\x06proto3"
+	"\vCreateStore\x12\x19.store.CreateStoreRequest\x1a\x1a.store.CreateStoreResponseB2Z0github.com/abu-umair/resto-microservice/pb/storeb\x06proto3"
 
 var (
 	file_store_store_proto_rawDescOnce sync.Once

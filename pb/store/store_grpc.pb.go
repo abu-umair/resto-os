@@ -4,7 +4,7 @@
 // - protoc             v6.31.1
 // source: store/store.proto
 
-package auth
+package store
 
 import (
 	context "context"
