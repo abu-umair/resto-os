@@ -3,8 +3,11 @@ package entity
 import "time"
 
 const ( //? kebutuhan di layer service (insert ke DB)
-	UserRoleUser  = "user"
-	UserRoleAdmin = "admin"
+	UserRoleUser         = "user"
+	UserRoleKitchenStaff = "kitchenstaff"
+	UserRoleCashier      = "cashier"
+	UserRoleOwner        = "owner"
+	UserRoleAdmin        = "admin"
 )
 
 type UserRoles struct {

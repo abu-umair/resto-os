@@ -2,15 +2,12 @@ package service
 
 import (
 	"context"
-	"time"
 
 	"github.com/abu-umair/resto-microservice/internal/entity"
+	jwtentity "github.com/abu-umair/resto-microservice/internal/entity/jwt"
 	"github.com/abu-umair/resto-microservice/internal/repository"
 	"github.com/abu-umair/resto-microservice/internal/utils"
-	"github.com/abu-umair/resto-microservice/pb/auth"
 	"github.com/abu-umair/resto-microservice/pb/store"
-	"github.com/google/uuid"
-	"golang.org/x/crypto/bcrypt"
 )
 
 type IStoreService interface {
@@ -22,51 +19,22 @@ type storeService struct {
 }
 
 func (ss *storeService) CreateStore(ctx context.Context, request *store.CreateStoreRequest) (*store.CreateStoreResponse, error) {
-	//? apakah password sama dengan confirm password
-	if request.Password != request.PasswordConfirmation {
-		return &auth.RegisterResponse{
-			Base: utils.BadRequestResponse("Password is not matched"),
-		}, nil
-	}
-
-	//? ngecek email ke DB
-	//* layer repository, utk akses DB (clean arsitektur)
-	user, err := as.authRepository.GetUserByEmail(ctx, request.Email)
+	//* Get data token
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	//* jika emal sudah terdaftar/ada, di error in
-	if user != nil {
-		return &auth.RegisterResponse{
-			Base: utils.BadRequestResponse("User already exist"),
-		}, nil
+	//* apakah role user adl Owner
+	if claims.Role != entity.UserRoleOwner {
+		return nil, utils.UnauthenticatedResponse()
 	}
 
-	//? Hash password
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(request.Password), 10)
-	if err != nil {
-		return nil, err
-	}
+	// *apakah image ada
 
-	//? Insert ke DB
-	newUser := entity.Users{
-		Id:        uuid.NewString(),
-		FullName:  request.FullName,
-		Email:     request.Email,
-		Password:  string(hashedPassword),
-		RoleCode:  entity.UserRoleUser,
-		CreatedAt: time.Now(),
-		CreatedBy: &request.FullName,
-	}
-
-	err = as.authRepository.InsertUser(ctx, &newUser)
-	if err != nil {
-		return nil, err
-	}
-
+	// *success
 	return &store.CreateStoreResponse{
-		Base: utils.SuccessResponse("User is registered"),
+		Base: utils.SuccessResponse("Store successfully created"),
 	}, nil
 }
 
