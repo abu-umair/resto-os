@@ -31,3 +31,8 @@ go get gopkg.in/gomail.v2
 
 ### Untuk OTP pada tabler user_otps:
 1. harus menggunakan cronjob untuk menghapus sisa data yang expired (meski sudah ada ada perintah hapus, tetapi untuk kasus jika user tidak melanjutkan OTP otomatis expired dan tidak melanjutkan OTP juga dan tersimpan di DB) 
+
+### Run Server gofiber (utk upload)
+```bash
+go run cmd/rest/main.go
+```

@@ -2,6 +2,8 @@ package service
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/abu-umair/resto-microservice/internal/entity"
@@ -33,6 +35,16 @@ func (ss *storeService) CreateStore(ctx context.Context, request *store.CreateSt
 	}
 
 	// *apakah image ada
+	imagePath := filepath.Join("storage", claims.Subject, "store", request.ImageFileName)
+	_, err = os.Stat(imagePath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return &store.CreateStoreResponse{
+				Base: utils.BadRequestResponse("File not found"),
+			}, nil
+		}
+		return nil, err
+	}
 
 	// *insert ke DB
 	storeEntity := entity.Store{
