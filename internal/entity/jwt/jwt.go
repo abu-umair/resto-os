@@ -18,7 +18,7 @@ type JwtClaims struct {
 	Email      string `json:"email"`
 	FullName   string `json:"full_name"`
 	Role       string `json:"role"`
-	// VerifiedAt string `json:"verified_at"`
+	VerifiedAt string `json:"verified_at"`
 }
 
 func (jc *JwtClaims) SetToContext(ctx context.Context) context.Context {

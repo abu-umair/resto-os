@@ -110,15 +110,20 @@ func (as *authService) Login(ctx context.Context, request *auth.LoginRequest) (*
 
 	//* generate jwt
 	now := time.Now()
+	var verifiedStr string
+	if user.VerifiedAt != nil {
+		verifiedStr = user.VerifiedAt.Format(time.RFC3339)
+	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwtentity.JwtClaims{
 		RegisteredClaims: jwt.RegisteredClaims{
 			Subject:   user.Id,
 			ExpiresAt: jwt.NewNumericDate(now.Add(time.Hour * 24)),
 			IssuedAt:  jwt.NewNumericDate(now),
 		},
-		Email:    user.Email,
-		FullName: user.FullName,
-		Role:     user.RoleCode,
+		Email:      user.Email,
+		FullName:   user.FullName,
+		Role:       user.RoleCode,
+		VerifiedAt: verifiedStr,
 	})
 	secretKey := os.Getenv("JWT_SECRET")
 	accessToken, err := token.SignedString([]byte(secretKey))
