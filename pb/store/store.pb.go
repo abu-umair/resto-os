@@ -25,9 +25,10 @@ const (
 
 type CreateStoreRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
-	ImageFileName string                 `protobuf:"bytes,3,opt,name=image_file_name,json=imageFileName,proto3" json:"image_file_name,omitempty"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+	ImageFileName string                 `protobuf:"bytes,4,opt,name=image_file_name,json=imageFileName,proto3" json:"image_file_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -60,6 +61,13 @@ func (x *CreateStoreRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use CreateStoreRequest.ProtoReflect.Descriptor instead.
 func (*CreateStoreRequest) Descriptor() ([]byte, []int) {
 	return file_store_store_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *CreateStoreRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
 }
 
 func (x *CreateStoreRequest) GetName() string {
@@ -135,22 +143,154 @@ func (x *CreateStoreResponse) GetId() string {
 	return ""
 }
 
+type DetailStoreRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DetailStoreRequest) Reset() {
+	*x = DetailStoreRequest{}
+	mi := &file_store_store_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DetailStoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DetailStoreRequest) ProtoMessage() {}
+
+func (x *DetailStoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DetailStoreRequest.ProtoReflect.Descriptor instead.
+func (*DetailStoreRequest) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DetailStoreRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DetailStoreResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Base          *common.BaseResponse   `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,4,opt,name=address,proto3" json:"address,omitempty"`
+	ImageFileName string                 `protobuf:"bytes,5,opt,name=image_file_name,json=imageFileName,proto3" json:"image_file_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DetailStoreResponse) Reset() {
+	*x = DetailStoreResponse{}
+	mi := &file_store_store_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DetailStoreResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DetailStoreResponse) ProtoMessage() {}
+
+func (x *DetailStoreResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DetailStoreResponse.ProtoReflect.Descriptor instead.
+func (*DetailStoreResponse) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *DetailStoreResponse) GetBase() *common.BaseResponse {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+func (x *DetailStoreResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DetailStoreResponse) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DetailStoreResponse) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+func (x *DetailStoreResponse) GetImageFileName() string {
+	if x != nil {
+		return x.ImageFileName
+	}
+	return ""
+}
+
 var File_store_store_proto protoreflect.FileDescriptor
 
 const file_store_store_proto_rawDesc = "" +
 	"\n" +
-	"\x11store/store.proto\x12\x05store\x1a\x1acommon/base_response.proto\x1a\x1bbuf/validate/validate.proto\"\x8c\x01\n" +
-	"\x12CreateStoreRequest\x12\x1e\n" +
-	"\x04name\x18\x01 \x01(\tB\n" +
+	"\x11store/store.proto\x12\x05store\x1a\x1acommon/base_response.proto\x1a\x1bbuf/validate/validate.proto\"\xa8\x01\n" +
+	"\x12CreateStoreRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\x12\"\n" +
-	"\aaddress\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xe8\aR\aaddress\x122\n" +
-	"\x0fimage_file_name\x18\x03 \x01(\tB\n" +
+	"\aaddress\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xe8\aR\aaddress\x122\n" +
+	"\x0fimage_file_name\x18\x04 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\rimageFileName\"O\n" +
 	"\x13CreateStoreResponse\x12(\n" +
 	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id2T\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"0\n" +
+	"\x12DetailStoreRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\"\xa5\x01\n" +
+	"\x13DetailStoreResponse\x12(\n" +
+	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
+	"\aaddress\x18\x04 \x01(\tR\aaddress\x12&\n" +
+	"\x0fimage_file_name\x18\x05 \x01(\tR\rimageFileName2\x9a\x01\n" +
 	"\fStoreService\x12D\n" +
-	"\vCreateStore\x12\x19.store.CreateStoreRequest\x1a\x1a.store.CreateStoreResponseB2Z0github.com/abu-umair/resto-microservice/pb/storeb\x06proto3"
+	"\vCreateStore\x12\x19.store.CreateStoreRequest\x1a\x1a.store.CreateStoreResponse\x12D\n" +
+	"\vDetailStore\x12\x19.store.DetailStoreRequest\x1a\x1a.store.DetailStoreResponseB2Z0github.com/abu-umair/resto-microservice/pb/storeb\x06proto3"
 
 var (
 	file_store_store_proto_rawDescOnce sync.Once
@@ -164,21 +304,26 @@ func file_store_store_proto_rawDescGZIP() []byte {
 	return file_store_store_proto_rawDescData
 }
 
-var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_store_store_proto_goTypes = []any{
 	(*CreateStoreRequest)(nil),  // 0: store.CreateStoreRequest
 	(*CreateStoreResponse)(nil), // 1: store.CreateStoreResponse
-	(*common.BaseResponse)(nil), // 2: common.BaseResponse
+	(*DetailStoreRequest)(nil),  // 2: store.DetailStoreRequest
+	(*DetailStoreResponse)(nil), // 3: store.DetailStoreResponse
+	(*common.BaseResponse)(nil), // 4: common.BaseResponse
 }
 var file_store_store_proto_depIdxs = []int32{
-	2, // 0: store.CreateStoreResponse.base:type_name -> common.BaseResponse
-	0, // 1: store.StoreService.CreateStore:input_type -> store.CreateStoreRequest
-	1, // 2: store.StoreService.CreateStore:output_type -> store.CreateStoreResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4, // 0: store.CreateStoreResponse.base:type_name -> common.BaseResponse
+	4, // 1: store.DetailStoreResponse.base:type_name -> common.BaseResponse
+	0, // 2: store.StoreService.CreateStore:input_type -> store.CreateStoreRequest
+	2, // 3: store.StoreService.DetailStore:input_type -> store.DetailStoreRequest
+	1, // 4: store.StoreService.CreateStore:output_type -> store.CreateStoreResponse
+	3, // 5: store.StoreService.DetailStore:output_type -> store.DetailStoreResponse
+	4, // [4:6] is the sub-list for method output_type
+	2, // [2:4] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_store_store_proto_init() }
@@ -192,7 +337,7 @@ func file_store_store_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

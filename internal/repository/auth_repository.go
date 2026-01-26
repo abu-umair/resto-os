@@ -47,7 +47,7 @@ func (ar *authRepository) GetUserByEmail(ctx context.Context, email string) (*en
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, nil
 		}
-		return nil, err
+		return nil, err	
 	}
 
 	return &user, nil

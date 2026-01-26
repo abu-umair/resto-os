@@ -3,16 +3,26 @@ package repository
 import (
 	"context"
 	"database/sql"
+	"errors"
 
 	"github.com/abu-umair/resto-microservice/internal/entity"
+	"github.com/abu-umair/resto-microservice/pkg/database"
 )
 
 type IStoreRepository interface {
+	WithTransaction(tx *sql.Tx) IStoreRepository
 	CreateNewStore(ctx context.Context, store *entity.Store) error
+	GetStoreById(ctx context.Context, storeId string) (*entity.Store, error)
 }
 
 type storeRepository struct {
-	db *sql.DB //?Menyimpan koneksi database
+	db database.DatabaseQuery
+}
+
+func (ss *storeRepository) WithTransaction(tx *sql.Tx) IStoreRepository {
+	return &storeRepository{
+		db: tx,
+	}
 }
 
 func (sr *storeRepository) CreateNewStore(ctx context.Context, store *entity.Store) error {
@@ -39,6 +49,36 @@ func (sr *storeRepository) CreateNewStore(ctx context.Context, store *entity.Sto
 	return nil
 }
 
-func NewStoreRepository(db *sql.DB) IStoreRepository {
+func (sr *storeRepository) GetStoreById(ctx context.Context, storeId string) (*entity.Store, error) {
+	var storeEntity entity.Store
+
+	row := sr.db.QueryRowContext(
+		ctx,
+		"SELECT id, name, address, image_file_name FROM stores WHERE id = $1 AND deleted_at IS NULL",
+		storeId,
+	)
+
+	if row.Err() != nil {
+		return nil, row.Err()
+	}
+
+	err := row.Scan(
+		&storeEntity.Id,
+		&storeEntity.Name,
+		&storeEntity.Address,
+		&storeEntity.ImageFileName,
+	)
+
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return &storeEntity, nil
+}
+
+func NewStoreRepository(db database.DatabaseQuery) IStoreRepository {
 	return &storeRepository{db: db}
 }

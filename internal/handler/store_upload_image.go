@@ -9,15 +9,16 @@ import (
 	"time"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/google/uuid"
 )
 
 func UploadStoreImageHandler(c *fiber.Ctx) error {
-	//* 1. Ambil UUID dari Form Value (bukan JWT)
-	tenantID := c.FormValue("tenant_id")
-	if tenantID == "" {
+	//* 1. Generate UUID
+	storeID := uuid.NewString()
+	if storeID == "" {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
 			"success": false,
-			"message": "tenant_id is required",
+			"message": "store_id is required",
 		})
 	}
 
@@ -32,7 +33,7 @@ func UploadStoreImageHandler(c *fiber.Ctx) error {
 
 	//* 3. Susun Path Folder
 	//? ./storage/1234444/store/
-	folderPath := fmt.Sprintf("./storage/%s/store", tenantID)
+	folderPath := fmt.Sprintf("./storage/%s/store", storeID)
 
 	//* 4. CEK & BUAT FOLDER (os.MkdirAll)
 	// 0755 adalah permission standar (read/write untuk owner, read untuk lainnya)
@@ -82,7 +83,7 @@ func UploadStoreImageHandler(c *fiber.Ctx) error {
 	//* store_1623232.png (membuat format imagge name)
 	timestamp := time.Now().UnixNano()
 	fileName := fmt.Sprintf("store_%d%s", timestamp, filepath.Ext(file.Filename))
-	
+
 	uploadPath := folderPath + "/" + fileName
 	// c.SaveFile(file, "./storage/store/store.jpeg")
 	err = c.SaveFile(file, uploadPath)
@@ -100,6 +101,7 @@ func UploadStoreImageHandler(c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{
 		"success":   true,
 		"message":   "Upload success",
+		"store_id":  storeID,
 		"file_name": fileName,
 	})
 }

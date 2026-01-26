@@ -10,19 +10,21 @@ option go_package = "github.com/abu-umair/resto-microservice/pb/store";
 
 service StoreService {
     rpc CreateStore (CreateStoreRequest) returns (CreateStoreResponse);
+    rpc DetailStore (DetailStoreRequest) returns (DetailStoreResponse);
 }
 
 message CreateStoreRequest {
-  string name = 1 [(buf.validate.field).string = {
+  string id = 1 [(buf.validate.field).string = { min_len: 1, max_len: 255 }];
+  string name = 2 [(buf.validate.field).string = {
     min_len: 1, 
     max_len: 255
   }];
 
-  string address = 2 [(buf.validate.field).string = {
+  string address = 3 [(buf.validate.field).string = {
     max_len: 1000 
   }];
   
-  string image_file_name = 3 [(buf.validate.field).string = { 
+  string image_file_name = 4 [(buf.validate.field).string = { 
     min_len: 1, max_len: 255
   }];
 
@@ -34,4 +36,16 @@ message CreateStoreResponse {
 //   string name = 3;
 //   string address = 4;
 
+}
+
+message DetailStoreRequest {
+  string id = 1 [(buf.validate.field).string = { min_len: 1, max_len: 255 }];
+}
+
+message DetailStoreResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+  string name = 3;
+  string address = 4;
+  string image_file_name = 5;
 }

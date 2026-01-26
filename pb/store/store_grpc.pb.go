@@ -20,6 +20,7 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	StoreService_CreateStore_FullMethodName = "/store.StoreService/CreateStore"
+	StoreService_DetailStore_FullMethodName = "/store.StoreService/DetailStore"
 )
 
 // StoreServiceClient is the client API for StoreService service.
@@ -27,6 +28,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StoreServiceClient interface {
 	CreateStore(ctx context.Context, in *CreateStoreRequest, opts ...grpc.CallOption) (*CreateStoreResponse, error)
+	DetailStore(ctx context.Context, in *DetailStoreRequest, opts ...grpc.CallOption) (*DetailStoreResponse, error)
 }
 
 type storeServiceClient struct {
@@ -47,11 +49,22 @@ func (c *storeServiceClient) CreateStore(ctx context.Context, in *CreateStoreReq
 	return out, nil
 }
 
+func (c *storeServiceClient) DetailStore(ctx context.Context, in *DetailStoreRequest, opts ...grpc.CallOption) (*DetailStoreResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DetailStoreResponse)
+	err := c.cc.Invoke(ctx, StoreService_DetailStore_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StoreServiceServer is the server API for StoreService service.
 // All implementations must embed UnimplementedStoreServiceServer
 // for forward compatibility.
 type StoreServiceServer interface {
 	CreateStore(context.Context, *CreateStoreRequest) (*CreateStoreResponse, error)
+	DetailStore(context.Context, *DetailStoreRequest) (*DetailStoreResponse, error)
 	mustEmbedUnimplementedStoreServiceServer()
 }
 
@@ -64,6 +77,9 @@ type UnimplementedStoreServiceServer struct{}
 
 func (UnimplementedStoreServiceServer) CreateStore(context.Context, *CreateStoreRequest) (*CreateStoreResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateStore not implemented")
+}
+func (UnimplementedStoreServiceServer) DetailStore(context.Context, *DetailStoreRequest) (*DetailStoreResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DetailStore not implemented")
 }
 func (UnimplementedStoreServiceServer) mustEmbedUnimplementedStoreServiceServer() {}
 func (UnimplementedStoreServiceServer) testEmbeddedByValue()                      {}
@@ -104,6 +120,24 @@ func _StoreService_CreateStore_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StoreService_DetailStore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetailStoreRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).DetailStore(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_DetailStore_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).DetailStore(ctx, req.(*DetailStoreRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StoreService_ServiceDesc is the grpc.ServiceDesc for StoreService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -114,6 +148,10 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateStore",
 			Handler:    _StoreService_CreateStore_Handler,
+		},
+		{
+			MethodName: "DetailStore",
+			Handler:    _StoreService_DetailStore_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

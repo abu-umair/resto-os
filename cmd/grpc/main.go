@@ -49,7 +49,7 @@ func main() {
 	authHandler := handler.NewAuthHandler(authService)
 
 	storeRepository := repository.NewStoreRepository(db)
-	storeService := service.NewStoreService(storeRepository)
+	storeService := service.NewStoreService(db, storeRepository)
 	storeHandler := handler.NewStoreHandler(storeService)
 
 	serv := grpc.NewServer(
