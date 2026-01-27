@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"time"
 
 	"github.com/abu-umair/resto-microservice/internal/entity"
 	"github.com/abu-umair/resto-microservice/pkg/database"
@@ -14,6 +15,7 @@ type IStoreRepository interface {
 	CreateNewStore(ctx context.Context, store *entity.Store) error
 	GetStoreById(ctx context.Context, storeId string) (*entity.Store, error)
 	UpdateStore(ctx context.Context, store *entity.Store) error
+	DeleteStore(ctx context.Context, id string, deletedAt time.Time, deletedBy string) error
 }
 
 type storeRepository struct {
@@ -89,6 +91,21 @@ func (sr *storeRepository) UpdateStore(ctx context.Context, store *entity.Store)
 		store.UpdatedAt,
 		store.UpdatedBy,
 		store.Id,
+	)
+
+	if err != nil {
+		return nil
+	}
+
+	return nil
+}
+
+func (sr *storeRepository) DeleteStore(ctx context.Context, id string, deletedAt time.Time, deletedBy string) error {
+	_, err := sr.db.ExecContext(
+		ctx, "UPDATE stores SET deleted_at = $1, deleted_by = $2 WHERE id = $3",
+		deletedAt,
+		deletedBy,
+		id,
 	)
 
 	if err != nil {

@@ -8,7 +8,6 @@ package store
 
 import (
 	context "context"
-
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -23,6 +22,7 @@ const (
 	StoreService_CreateStore_FullMethodName = "/store.StoreService/CreateStore"
 	StoreService_DetailStore_FullMethodName = "/store.StoreService/DetailStore"
 	StoreService_EditStore_FullMethodName   = "/store.StoreService/EditStore"
+	StoreService_DeleteStore_FullMethodName = "/store.StoreService/DeleteStore"
 )
 
 // StoreServiceClient is the client API for StoreService service.
@@ -32,6 +32,7 @@ type StoreServiceClient interface {
 	CreateStore(ctx context.Context, in *CreateStoreRequest, opts ...grpc.CallOption) (*CreateStoreResponse, error)
 	DetailStore(ctx context.Context, in *DetailStoreRequest, opts ...grpc.CallOption) (*DetailStoreResponse, error)
 	EditStore(ctx context.Context, in *EditStoreRequest, opts ...grpc.CallOption) (*EditStoreResponse, error)
+	DeleteStore(ctx context.Context, in *DeleteStoreRequest, opts ...grpc.CallOption) (*DeleteStoreResponse, error)
 }
 
 type storeServiceClient struct {
@@ -72,6 +73,16 @@ func (c *storeServiceClient) EditStore(ctx context.Context, in *EditStoreRequest
 	return out, nil
 }
 
+func (c *storeServiceClient) DeleteStore(ctx context.Context, in *DeleteStoreRequest, opts ...grpc.CallOption) (*DeleteStoreResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteStoreResponse)
+	err := c.cc.Invoke(ctx, StoreService_DeleteStore_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StoreServiceServer is the server API for StoreService service.
 // All implementations must embed UnimplementedStoreServiceServer
 // for forward compatibility.
@@ -79,6 +90,7 @@ type StoreServiceServer interface {
 	CreateStore(context.Context, *CreateStoreRequest) (*CreateStoreResponse, error)
 	DetailStore(context.Context, *DetailStoreRequest) (*DetailStoreResponse, error)
 	EditStore(context.Context, *EditStoreRequest) (*EditStoreResponse, error)
+	DeleteStore(context.Context, *DeleteStoreRequest) (*DeleteStoreResponse, error)
 	mustEmbedUnimplementedStoreServiceServer()
 }
 
@@ -97,6 +109,9 @@ func (UnimplementedStoreServiceServer) DetailStore(context.Context, *DetailStore
 }
 func (UnimplementedStoreServiceServer) EditStore(context.Context, *EditStoreRequest) (*EditStoreResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method EditStore not implemented")
+}
+func (UnimplementedStoreServiceServer) DeleteStore(context.Context, *DeleteStoreRequest) (*DeleteStoreResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteStore not implemented")
 }
 func (UnimplementedStoreServiceServer) mustEmbedUnimplementedStoreServiceServer() {}
 func (UnimplementedStoreServiceServer) testEmbeddedByValue()                      {}
@@ -173,6 +188,24 @@ func _StoreService_EditStore_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StoreService_DeleteStore_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteStoreRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreServiceServer).DeleteStore(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreService_DeleteStore_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreServiceServer).DeleteStore(ctx, req.(*DeleteStoreRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StoreService_ServiceDesc is the grpc.ServiceDesc for StoreService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -191,6 +224,10 @@ var StoreService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "EditStore",
 			Handler:    _StoreService_EditStore_Handler,
+		},
+		{
+			MethodName: "DeleteStore",
+			Handler:    _StoreService_DeleteStore_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

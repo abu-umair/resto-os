@@ -20,6 +20,7 @@ type IStoreService interface {
 	CreateStore(ctx context.Context, request *store.CreateStoreRequest) (*store.CreateStoreResponse, error)
 	DetailStore(ctx context.Context, request *store.DetailStoreRequest) (*store.DetailStoreResponse, error)
 	EditStore(ctx context.Context, request *store.EditStoreRequest) (*store.EditStoreResponse, error)
+	DeleteStore(ctx context.Context, request *store.DeleteStoreRequest) (*store.DeleteStoreResponse, error)
 }
 
 type storeService struct {
@@ -228,6 +229,80 @@ func (ss *storeService) EditStore(ctx context.Context, request *store.EditStoreR
 	return &store.EditStoreResponse{
 		Base: utils.SuccessResponse("Edit Store Success"),
 		Id:   request.Id,
+	}, nil
+}
+
+func (ss *storeService) DeleteStore(ctx context.Context, request *store.DeleteStoreRequest) (*store.DeleteStoreResponse, error) {
+	//* Get data token
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	//* apakah role user adl Owner
+	if claims.Role != entity.UserRoleOwner {
+		return nil, utils.UnauthenticatedResponse()
+	}
+
+	// *Apakah Id store ada di DB
+	storeEntity, err := ss.storeRepository.GetStoreById(ctx, request.Id)
+	if err != nil {
+		return nil, err
+	}
+	if storeEntity == nil {
+		return &store.DeleteStoreResponse{
+			Base: utils.NotFoundResponse("Store not found"),
+		}, nil
+	}
+
+	tx, err := ss.db.Begin()
+	if err != nil {
+		return nil, err
+	}
+
+	defer func() {
+		if e := recover(); e != nil {
+			if tx != nil {
+				tx.Rollback() //?rollback jika ada error saan runtime
+			}
+
+			debug.PrintStack() //?agar ada stock tracenya yang digunakan utk debug
+			panic(e)           //?agar bisa nyampai ke Middleware
+		}
+	}()
+
+	defer func() {
+		if err != nil && tx != nil {
+			tx.Rollback() //?rollback jika ada error
+		}
+	}()
+
+	storeRepo := ss.storeRepository.WithTransaction(tx)
+
+	// *update delete_at & delete_by ke DB
+
+	err = storeRepo.DeleteStore(ctx, request.Id, time.Now(), claims.FullName)
+	if err != nil {
+		return nil, err
+	}
+
+	// *jika ada image, hapus image
+	if storeEntity.ImageFileName != "" {
+		imagePath := filepath.Join("storage", storeEntity.Id, "store", storeEntity.ImageFileName)
+		err = os.Remove(imagePath)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	err = tx.Commit()
+	if err != nil {
+		return nil, err
+	}
+
+	// *success
+	return &store.DeleteStoreResponse{
+		Base: utils.SuccessResponse("Delete with SoftDelete Store Success"),
 	}, nil
 }
 

@@ -383,6 +383,94 @@ func (x *EditStoreResponse) GetId() string {
 	return ""
 }
 
+type DeleteStoreRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteStoreRequest) Reset() {
+	*x = DeleteStoreRequest{}
+	mi := &file_store_store_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteStoreRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteStoreRequest) ProtoMessage() {}
+
+func (x *DeleteStoreRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteStoreRequest.ProtoReflect.Descriptor instead.
+func (*DeleteStoreRequest) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DeleteStoreRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DeleteStoreResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Base          *common.BaseResponse   `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteStoreResponse) Reset() {
+	*x = DeleteStoreResponse{}
+	mi := &file_store_store_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteStoreResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteStoreResponse) ProtoMessage() {}
+
+func (x *DeleteStoreResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteStoreResponse.ProtoReflect.Descriptor instead.
+func (*DeleteStoreResponse) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DeleteStoreResponse) GetBase() *common.BaseResponse {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
 var File_store_store_proto protoreflect.FileDescriptor
 
 const file_store_store_proto_rawDesc = "" +
@@ -418,11 +506,17 @@ const file_store_store_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\rimageFileName\"M\n" +
 	"\x11EditStoreResponse\x12(\n" +
 	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id2\xda\x01\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"0\n" +
+	"\x12DeleteStoreRequest\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x02id\"?\n" +
+	"\x13DeleteStoreResponse\x12(\n" +
+	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base2\xa0\x02\n" +
 	"\fStoreService\x12D\n" +
 	"\vCreateStore\x12\x19.store.CreateStoreRequest\x1a\x1a.store.CreateStoreResponse\x12D\n" +
 	"\vDetailStore\x12\x19.store.DetailStoreRequest\x1a\x1a.store.DetailStoreResponse\x12>\n" +
-	"\tEditStore\x12\x17.store.EditStoreRequest\x1a\x18.store.EditStoreResponseB2Z0github.com/abu-umair/resto-microservice/pb/storeb\x06proto3"
+	"\tEditStore\x12\x17.store.EditStoreRequest\x1a\x18.store.EditStoreResponse\x12D\n" +
+	"\vDeleteStore\x12\x19.store.DeleteStoreRequest\x1a\x1a.store.DeleteStoreResponseB2Z0github.com/abu-umair/resto-microservice/pb/storeb\x06proto3"
 
 var (
 	file_store_store_proto_rawDescOnce sync.Once
@@ -436,7 +530,7 @@ func file_store_store_proto_rawDescGZIP() []byte {
 	return file_store_store_proto_rawDescData
 }
 
-var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_store_store_proto_goTypes = []any{
 	(*CreateStoreRequest)(nil),  // 0: store.CreateStoreRequest
 	(*CreateStoreResponse)(nil), // 1: store.CreateStoreResponse
@@ -444,23 +538,28 @@ var file_store_store_proto_goTypes = []any{
 	(*DetailStoreResponse)(nil), // 3: store.DetailStoreResponse
 	(*EditStoreRequest)(nil),    // 4: store.EditStoreRequest
 	(*EditStoreResponse)(nil),   // 5: store.EditStoreResponse
-	(*common.BaseResponse)(nil), // 6: common.BaseResponse
+	(*DeleteStoreRequest)(nil),  // 6: store.DeleteStoreRequest
+	(*DeleteStoreResponse)(nil), // 7: store.DeleteStoreResponse
+	(*common.BaseResponse)(nil), // 8: common.BaseResponse
 }
 var file_store_store_proto_depIdxs = []int32{
-	6, // 0: store.CreateStoreResponse.base:type_name -> common.BaseResponse
-	6, // 1: store.DetailStoreResponse.base:type_name -> common.BaseResponse
-	6, // 2: store.EditStoreResponse.base:type_name -> common.BaseResponse
-	0, // 3: store.StoreService.CreateStore:input_type -> store.CreateStoreRequest
-	2, // 4: store.StoreService.DetailStore:input_type -> store.DetailStoreRequest
-	4, // 5: store.StoreService.EditStore:input_type -> store.EditStoreRequest
-	1, // 6: store.StoreService.CreateStore:output_type -> store.CreateStoreResponse
-	3, // 7: store.StoreService.DetailStore:output_type -> store.DetailStoreResponse
-	5, // 8: store.StoreService.EditStore:output_type -> store.EditStoreResponse
-	6, // [6:9] is the sub-list for method output_type
-	3, // [3:6] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	8, // 0: store.CreateStoreResponse.base:type_name -> common.BaseResponse
+	8, // 1: store.DetailStoreResponse.base:type_name -> common.BaseResponse
+	8, // 2: store.EditStoreResponse.base:type_name -> common.BaseResponse
+	8, // 3: store.DeleteStoreResponse.base:type_name -> common.BaseResponse
+	0, // 4: store.StoreService.CreateStore:input_type -> store.CreateStoreRequest
+	2, // 5: store.StoreService.DetailStore:input_type -> store.DetailStoreRequest
+	4, // 6: store.StoreService.EditStore:input_type -> store.EditStoreRequest
+	6, // 7: store.StoreService.DeleteStore:input_type -> store.DeleteStoreRequest
+	1, // 8: store.StoreService.CreateStore:output_type -> store.CreateStoreResponse
+	3, // 9: store.StoreService.DetailStore:output_type -> store.DetailStoreResponse
+	5, // 10: store.StoreService.EditStore:output_type -> store.EditStoreResponse
+	7, // 11: store.StoreService.DeleteStore:output_type -> store.DeleteStoreResponse
+	8, // [8:12] is the sub-list for method output_type
+	4, // [4:8] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_store_store_proto_init() }
@@ -474,7 +573,7 @@ func file_store_store_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
