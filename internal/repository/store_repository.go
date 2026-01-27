@@ -13,6 +13,7 @@ type IStoreRepository interface {
 	WithTransaction(tx *sql.Tx) IStoreRepository
 	CreateNewStore(ctx context.Context, store *entity.Store) error
 	GetStoreById(ctx context.Context, storeId string) (*entity.Store, error)
+	UpdateStore(ctx context.Context, store *entity.Store) error
 }
 
 type storeRepository struct {
@@ -77,6 +78,24 @@ func (sr *storeRepository) GetStoreById(ctx context.Context, storeId string) (*e
 	}
 
 	return &storeEntity, nil
+}
+
+func (sr *storeRepository) UpdateStore(ctx context.Context, store *entity.Store) error {
+	_, err := sr.db.ExecContext(
+		ctx, "UPDATE stores SET name = $1, address = $2, image_file_name = $3, updated_at = $4, updated_by = $5 WHERE id = $6",
+		store.Name,
+		store.Address,
+		store.ImageFileName,
+		store.UpdatedAt,
+		store.UpdatedBy,
+		store.Id,
+	)
+
+	if err != nil {
+		return nil
+	}
+
+	return nil
 }
 
 func NewStoreRepository(db database.DatabaseQuery) IStoreRepository {

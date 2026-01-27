@@ -56,6 +56,26 @@ func (sh *storeHandler) DetailStore(ctx context.Context, request *store.DetailSt
 	return res, nil
 }
 
+func (sh *storeHandler) EditStore(ctx context.Context, request *store.EditStoreRequest) (*store.EditStoreResponse, error) {
+	validationErrors, err := utils.CheckValidation(request)
+	if err != nil {
+		return nil, err
+	}
+
+	if validationErrors != nil {
+		return &store.EditStoreResponse{
+			Base: utils.ValidationErrorResponse(validationErrors),
+		}, nil
+	}
+
+	res, err := sh.storeService.EditStore(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+
+	return res, nil
+}
+
 func NewStoreHandler(storeService service.IStoreService) *storeHandler {
 	return &storeHandler{
 		storeService: storeService,

@@ -13,8 +13,23 @@ import (
 )
 
 func UploadStoreImageHandler(c *fiber.Ctx) error {
-	//* 1. Generate UUID
-	storeID := uuid.NewString()
+	//* 1. Generate UUID / cek store_id
+	var storeID string
+	isUpdate := false
+
+	//? 1. Logika Identifikasi: Create atau Update?
+	inputID := c.FormValue("store_id")
+
+	if inputID != "" {
+		//? Jika ada inputID, berarti UPDATE
+		isUpdate = true
+		storeID = inputID
+	} else {
+		//? Jika TIDAK ADA inputID, berarti CREATE
+		storeID = uuid.NewString()
+		isUpdate = false
+	}
+
 	if storeID == "" {
 		return c.Status(http.StatusBadRequest).JSON(fiber.Map{
 			"success": false,
@@ -36,13 +51,15 @@ func UploadStoreImageHandler(c *fiber.Ctx) error {
 	folderPath := fmt.Sprintf("./storage/%s/store", storeID)
 
 	//* 4. CEK & BUAT FOLDER (os.MkdirAll)
-	// 0755 adalah permission standar (read/write untuk owner, read untuk lainnya)
-	err = os.MkdirAll(folderPath, 0755)
-	if err != nil {
-		return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
-			"success": false,
-			"message": "failed to create directory",
-		})
+	if !isUpdate { //? buat folder utk CREATE saja
+		// 0755 adalah permission standar (read/write untuk owner, read untuk lainnya)
+		err = os.MkdirAll(folderPath, 0755)
+		if err != nil {
+			return c.Status(http.StatusInternalServerError).JSON(fiber.Map{
+				"success": false,
+				"message": "failed to create directory",
+			})
+		}
 	}
 
 	//? validasi gambar

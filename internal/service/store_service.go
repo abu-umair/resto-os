@@ -19,6 +19,7 @@ import (
 type IStoreService interface {
 	CreateStore(ctx context.Context, request *store.CreateStoreRequest) (*store.CreateStoreResponse, error)
 	DetailStore(ctx context.Context, request *store.DetailStoreRequest) (*store.DetailStoreResponse, error)
+	EditStore(ctx context.Context, request *store.EditStoreRequest) (*store.EditStoreResponse, error)
 }
 
 type storeService struct {
@@ -132,7 +133,72 @@ func (ss *storeService) DetailStore(ctx context.Context, request *store.DetailSt
 		Id:            storeEntity.Id,
 		Name:          storeEntity.Name,
 		Address:       storeEntity.Address,
-		ImageFileName: fmt.Sprintf("%s/store/%s", os.Getenv("STORAGE_SERVICE_URL"), storeEntity.ImageFileName),
+		ImageFileName: fmt.Sprintf("%s/%s/store/%s", os.Getenv("STORAGE_SERVICE_URL"), storeEntity.Id, storeEntity.ImageFileName),
+	}, nil
+}
+
+func (ss *storeService) EditStore(ctx context.Context, request *store.EditStoreRequest) (*store.EditStoreResponse, error) {
+	//* Get data token
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	//* apakah role user adl Owner
+	if claims.Role != entity.UserRoleOwner {
+		return nil, utils.UnauthenticatedResponse()
+	}
+
+	// *Apakah Id store ada di DB
+	storeEntity, err := ss.storeRepository.GetStoreById(ctx, request.Id)
+	if err != nil {
+		return nil, err
+	}
+	if storeEntity == nil {
+		return &store.EditStoreResponse{
+			Base: utils.NotFoundResponse("Store not found"),
+		}, nil
+	}
+
+	// *update ke DB
+	newStore := entity.Store{
+		Id:            request.Id,
+		Name:          request.Name,
+		Address:       request.Address,
+		ImageFileName: request.ImageFileName,
+		UpdatedAt:     time.Now(),
+		UpdatedBy:     &claims.FullName,
+	}
+
+	err = ss.storeRepository.UpdateStore(ctx, &newStore)
+	if err != nil {
+		return nil, err
+	}
+
+	// *jika ada image baru, hapus image lama
+	if storeEntity.ImageFileName != request.ImageFileName {
+		newImagePath := filepath.Join("storage", request.Id, "store", request.ImageFileName)
+		_, err := os.Stat(newImagePath)
+		if err != nil {
+			if os.IsNotExist(err) {
+				return &store.EditStoreResponse{
+					Base: utils.BadRequestResponse("Image not found"),
+				}, nil
+			}
+			return nil, err
+		}
+
+		oldImagePath := filepath.Join("storage", storeEntity.Id, "store", storeEntity.ImageFileName)
+		err = os.Remove(oldImagePath)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	// *success
+	return &store.EditStoreResponse{
+		Base: utils.SuccessResponse("Edit Store Success"),
+		Id:   request.Id,
 	}, nil
 }
 
