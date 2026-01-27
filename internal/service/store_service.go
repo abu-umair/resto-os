@@ -160,6 +160,30 @@ func (ss *storeService) EditStore(ctx context.Context, request *store.EditStoreR
 		}, nil
 	}
 
+	tx, err := ss.db.Begin()
+	if err != nil {
+		return nil, err
+	}
+
+	defer func() {
+		if e := recover(); e != nil {
+			if tx != nil {
+				tx.Rollback() //?rollback jika ada error saan runtime
+			}
+
+			debug.PrintStack() //?agar ada stock tracenya yang digunakan utk debug
+			panic(e)           //?agar bisa nyampai ke Middleware
+		}
+	}()
+
+	defer func() {
+		if err != nil && tx != nil {
+			tx.Rollback() //?rollback jika ada error
+		}
+	}()
+
+	storeRepo := ss.storeRepository.WithTransaction(tx)
+
 	// *update ke DB
 	newStore := entity.Store{
 		Id:            request.Id,
@@ -170,7 +194,7 @@ func (ss *storeService) EditStore(ctx context.Context, request *store.EditStoreR
 		UpdatedBy:     &claims.FullName,
 	}
 
-	err = ss.storeRepository.UpdateStore(ctx, &newStore)
+	err = storeRepo.UpdateStore(ctx, &newStore)
 	if err != nil {
 		return nil, err
 	}
@@ -193,6 +217,11 @@ func (ss *storeService) EditStore(ctx context.Context, request *store.EditStoreR
 		if err != nil {
 			return nil, err
 		}
+	}
+
+	err = tx.Commit()
+	if err != nil {
+		return nil, err
 	}
 
 	// *success
