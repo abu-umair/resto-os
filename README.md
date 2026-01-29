@@ -36,3 +36,11 @@ go get gopkg.in/gomail.v2
 ```bash
 go run cmd/rest/main.go
 ```
+
+## install hot reload air
+```bash
+go install github.com/air-verse/air@latest
+
+run: air
+https://www.youtube.com/watch?v=V7fY776aGgM
+```
